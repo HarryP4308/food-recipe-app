@@ -1,0 +1,168 @@
+### ====================================
+### RECIPE APP BACKEND API TESTS
+### ====================================
+### Base URL: http://localhost:5001
+
+### ====================================
+### 1. HEALTH CHECK
+### ====================================
+
+### Health check endpoint
+GET http://localhost:5001/api/health
+Content-Type: application/json
+
+### ====================================
+### 2. FAVORITES ENDPOINTS
+### ====================================
+
+### 2.1 Add a favorite recipe
+POST http://localhost:5001/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "user_2bwJ5cw6L8ZzKwX9mN4Qp",
+  "recipeId": 52772,
+  "title": "Teriyaki Chicken Casserole",
+  "image": "https://www.themealdb.com/images/media/meals/wvpsuc1468256321.jpg",
+  "cookTime": "45 mins",
+  "servings": 4
+}
+
+### 2.2 Add another favorite recipe
+POST http://localhost:5001/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "user_2bwJ5cw6L8ZzKwX9mN4Qp",
+  "recipeId": 52809,
+  "title": "Shrimp Pad Thai",
+  "image": "https://www.themealdb.com/images/media/meals/uuuspp1468263334.jpg",
+  "cookTime": "30 mins",
+  "servings": 2
+}
+
+### 2.3 Add favorite with different user
+POST http://localhost:5001/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "user_9xyz5defG2HiJkL3mN0Op",
+  "recipeId": 53015,
+  "title": "Chocolate Lava Cake",
+  "image": "https://www.themealdb.com/images/media/meals/adxjvq1619787919.jpg",
+  "cookTime": "25 mins",
+  "servings": 2
+}
+
+### 2.4 Get all favorites for a user
+GET http://localhost:5001/api/favorites/user_2bwJ5cw6L8ZzKwX9mN4Qp
+Content-Type: application/json
+
+### 2.5 Get favorites for another user
+GET http://localhost:5001/api/favorites/user_9xyz5defG2HiJkL3mN0Op
+Content-Type: application/json
+
+### 2.6 Get favorites for non-existent user (should return empty array)
+GET http://localhost:5001/api/favorites/user_nonexistent
+Content-Type: application/json
+
+### 2.7 Delete a favorite recipe
+DELETE http://localhost:5001/api/favorites/user_2bwJ5cw6L8ZzKwX9mN4Qp/52772
+Content-Type: application/json
+
+### 2.8 Delete another favorite recipe
+DELETE http://localhost:5001/api/favorites/user_2bwJ5cw6L8ZzKwX9mN4Qp/52809
+Content-Type: application/json
+
+### 2.9 Delete favorite from another user
+DELETE http://localhost:5001/api/favorites/user_9xyz5defG2HiJkL3mN0Op/53015
+Content-Type: application/json
+
+### ====================================
+### 3. ERROR HANDLING TESTS
+### ====================================
+
+### 3.1 Add favorite with missing userId (should fail with 400)
+POST http://localhost:5001/api/favorites
+Content-Type: application/json
+
+{
+  "recipeId": 52772,
+  "title": "Test Recipe",
+  "image": "https://example.com/image.jpg",
+  "cookTime": "30 mins",
+  "servings": 4
+}
+
+### 3.2 Add favorite with missing recipeId (should fail with 400)
+POST http://localhost:5001/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "user_2bwJ5cw6L8ZzKwX9mN4Qp",
+  "title": "Test Recipe",
+  "image": "https://example.com/image.jpg",
+  "cookTime": "30 mins",
+  "servings": 4
+}
+
+### 3.3 Add favorite with missing title (should fail with 400)
+POST http://localhost:5001/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "user_2bwJ5cw6L8ZzKwX9mN4Qp",
+  "recipeId": 52772,
+  "image": "https://example.com/image.jpg",
+  "cookTime": "30 mins",
+  "servings": 4
+}
+
+### ====================================
+### 4. EDGE CASES & VALIDATION TESTS
+### ====================================
+
+### 4.1 Add favorite with minimal required fields
+POST http://localhost:5001/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "user_test_minimal",
+  "recipeId": 99999,
+  "title": "Minimal Recipe Test"
+}
+
+### 4.2 Add favorite with special characters in title
+POST http://localhost:5001/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "user_special_char",
+  "recipeId": 88888,
+  "title": "Recipe with 特殊文字 & symbols!",
+  "image": "https://example.com/special.jpg",
+  "cookTime": "20 mins",
+  "servings": 6
+}
+
+### 4.3 Delete non-existent favorite (should succeed with message)
+DELETE http://localhost:5001/api/favorites/user_nonexistent/999999
+Content-Type: application/json
+
+### ====================================
+### NOTES FOR TESTING:
+### ====================================
+### - Replace user IDs with actual Clerk user IDs from your auth system
+### - Ensure backend server is running before executing tests
+### - Use VS Code REST Client extension to run individual requests
+### - Each request can be sent by clicking "Send Request" above it
+### - Response will appear in a side panel
+### - Tests are organized by endpoint and functionality
+### - Error cases test validation and edge conditions
+
+### ENDPOINT SUMMARY:
+### ====================================
+### GET  /api/health                              - Server health check
+### POST /api/favorites                           - Add a favorite recipe
+### GET  /api/favorites/:userId                   - Get user's favorite recipes
+### DELETE /api/favorites/:userId/:recipeId       - Remove a favorite recipe
